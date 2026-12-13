@@ -39,6 +39,15 @@ while (opcion != "5")
 // Funciones
 void AgregarTarea()
 {
+    void AgregarTarea()
+{
+    Console.Write("Nombre: ");
+    string nombre = Console.ReadLine() ?? "";
+    Console.Write("Prioridad (1-3): ");
+    int prioridad = int.Parse(Console.ReadLine() ?? "1");
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine("Tarea agregada.");
+} 
 } 
 class Tarea
 {
