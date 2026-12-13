@@ -16,13 +16,13 @@ while (opcion != "5")
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("Pendiente: agregar");
+            AgregarTarea();
             break;
         case "2":
-            Console.WriteLine("Pendiente: listar");
+            ListarTareas();
             break;
         case "3":
-            Console.WriteLine("Pendiente: marcar");
+            MarcarHecha();
             break;
         case "4":
             Console.WriteLine("Pendiente: eliminar");
@@ -37,7 +37,42 @@ while (opcion != "5")
 }
 
 // Funciones
-
+void MarcarHecha()
+{
+} 
+void ListarTareas()
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas.");
+        return;
+    }
+    int numero = 1;
+    foreach (var t in tareas.OrderBy(t => t.Prioridad))
+    {
+        string estado = t.Hecha ? "Hecha" : "Pendiente";
+        Console.WriteLine($"{numero}. [{t.Prioridad}] {t.Nombre} - {estado}");
+        numero++;
+    }
+}
+void AgregarTarea()
+{
+    Console.Write("Nombre: ");
+    string nombre = Console.ReadLine() ?? "";
+    if (string.IsNullOrWhiteSpace(nombre))
+    {
+        Console.WriteLine("El nombre no puede estar vacío.");
+        return;
+    }
+    Console.Write("Prioridad (1-3): ");
+    if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad no válida.");
+        return;
+    }
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine("Tarea agregada.");
+}
 class Tarea
 {
     public string Nombre { get; set; } = "";
