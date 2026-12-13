@@ -39,6 +39,11 @@ while (opcion != "5")
 // Funciones
 void MarcarHecha()
 {
+    Console.Write("Número de tarea: ");
+    int numero = int.Parse(Console.ReadLine() ?? "1");
+    var orden = tareas.OrderBy(t => t.Prioridad).ToList();
+    orden[numero - 1].Hecha = true;
+    Console.WriteLine("Tarea completada.");
 } 
 void ListarTareas()
 {
