@@ -39,16 +39,22 @@ while (opcion != "5")
 // Funciones
 void AgregarTarea()
 {
-    void AgregarTarea()
-{
     Console.Write("Nombre: ");
     string nombre = Console.ReadLine() ?? "";
+    if (string.IsNullOrWhiteSpace(nombre))
+    {
+        Console.WriteLine("El nombre no puede estar vacío.");
+        return;
+    }
     Console.Write("Prioridad (1-3): ");
-    int prioridad = int.Parse(Console.ReadLine() ?? "1");
+    if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.WriteLine("Prioridad no válida.");
+        return;
+    }
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine("Tarea agregada.");
-} 
-} 
+}
 class Tarea
 {
     public string Nombre { get; set; } = "";
