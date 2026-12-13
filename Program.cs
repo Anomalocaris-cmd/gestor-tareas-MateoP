@@ -39,6 +39,10 @@ while (opcion != "5")
 // Funciones
 void ListarTareas()
 {
+    foreach (var t in tareas.OrderBy(t => t.Prioridad))
+    {
+        Console.WriteLine($"[{t.Prioridad}] {t.Nombre}");
+    }
 } 
 void AgregarTarea()
 {
