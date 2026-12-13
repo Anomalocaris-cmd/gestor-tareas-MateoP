@@ -19,7 +19,7 @@ while (opcion != "5")
             AgregarTarea();
             break;
         case "2":
-            Console.WriteLine("Pendiente: listar");
+            ListarTareas();
             break;
         case "3":
             Console.WriteLine("Pendiente: marcar");
@@ -37,6 +37,13 @@ while (opcion != "5")
 }
 
 // Funciones
+void ListarTareas()
+{
+    foreach (var t in tareas.OrderBy(t => t.Prioridad))
+    {
+        Console.WriteLine($"[{t.Prioridad}] {t.Nombre}");
+    }
+} 
 void AgregarTarea()
 {
     Console.Write("Nombre: ");
