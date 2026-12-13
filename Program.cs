@@ -40,11 +40,15 @@ while (opcion != "5")
 void EliminarTarea()
 {
     Console.Write("Número de tarea: ");
-    int numero = int.Parse(Console.ReadLine() ?? "1");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Número no válido.");
+        return;
+    }
     var orden = tareas.OrderBy(t => t.Prioridad).ToList();
     tareas.Remove(orden[numero - 1]);
     Console.WriteLine("Tarea eliminada.");
-}
+} 
 void MarcarHecha()
 {
     Console.Write("Número de tarea: ");
