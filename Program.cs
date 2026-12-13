@@ -19,13 +19,13 @@ while (opcion != "5")
             AgregarTarea();
             break;
         case "2":
-            Console.WriteLine("Pendiente: listar");
+            ListarTareas();
             break;
         case "3":
-            Console.WriteLine("Pendiente: marcar");
+            MarcarHecha();
             break;
         case "4":
-            Console.WriteLine("Pendiente: eliminar");
+            EliminarTarea();
             break;
         case "5":
             Console.WriteLine("Adiós");
@@ -37,6 +37,45 @@ while (opcion != "5")
 }
 
 // Funciones
+void EliminarTarea()
+{
+    Console.Write("Número de tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Número no válido.");
+        return;
+    }
+    var orden = tareas.OrderBy(t => t.Prioridad).ToList();
+    tareas.Remove(orden[numero - 1]);
+    Console.WriteLine("Tarea eliminada.");
+} 
+void MarcarHecha()
+{
+    Console.Write("Número de tarea: ");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > tareas.Count)
+    {
+        Console.WriteLine("Número no válido.");
+        return;
+    }
+    var orden = tareas.OrderBy(t => t.Prioridad).ToList();
+    orden[numero - 1].Hecha = true;
+    Console.WriteLine("Tarea completada.");
+} 
+void ListarTareas()
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas.");
+        return;
+    }
+    int numero = 1;
+    foreach (var t in tareas.OrderBy(t => t.Prioridad))
+    {
+        string estado = t.Hecha ? "Hecha" : "Pendiente";
+        Console.WriteLine($"{numero}. [{t.Prioridad}] {t.Nombre} - {estado}");
+        numero++;
+    }
+}
 void AgregarTarea()
 {
     Console.Write("Nombre: ");
