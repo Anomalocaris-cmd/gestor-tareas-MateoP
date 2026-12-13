@@ -39,6 +39,11 @@ while (opcion != "5")
 // Funciones
 void EliminarTarea()
 {
+    Console.Write("Número de tarea: ");
+    int numero = int.Parse(Console.ReadLine() ?? "1");
+    var orden = tareas.OrderBy(t => t.Prioridad).ToList();
+    tareas.Remove(orden[numero - 1]);
+    Console.WriteLine("Tarea eliminada.");
 }
 void MarcarHecha()
 {
