@@ -16,7 +16,7 @@ while (opcion != "5")
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("Pendiente: agregar");
+            AgregarTarea();
             break;
         case "2":
             Console.WriteLine("Pendiente: listar");
@@ -37,7 +37,9 @@ while (opcion != "5")
 }
 
 // Funciones
-
+void AgregarTarea()
+{
+} 
 class Tarea
 {
     public string Nombre { get; set; } = "";
